@@ -1,0 +1,41 @@
+Dataset,Nodes,Edges,Algorithm,Execution_Time_ms
+netscience,379,913,Dijkstra (Binary Heap),1.07160001
+netscience,379,913,Dijkstra (D-ary Heap),2.8821
+netscience,379,913,Dijkstra (Radix Heap),2.35639996
+netscience,379,913,Dial's Algorithm,3.41949996
+netscience,379,913,A* Search,0.18779997
+netscience,379,913,Bidirectional Dijkstra,1.10499997
+netscience,379,913,Contraction Hierarchies,1.71400001
+netscience,379,913,Distance Oracle,1.95290003
+hepth,9877,25998,Dijkstra (Binary Heap),51.22989998
+hepth,9877,25998,Dijkstra (D-ary Heap),143.78449996
+hepth,9877,25998,Dijkstra (Radix Heap),81.0373
+hepth,9877,25998,Dial's Algorithm,57.99080001
+hepth,9877,25998,A* Search,12.81869999
+hepth,9877,25998,Bidirectional Dijkstra,1.1776
+hepth,9877,25998,Contraction Hierarchies,0.0
+hepth,9877,25998,Distance Oracle,52.5314
+GrQc,5242,14496,Dijkstra (Binary Heap),0.87609998
+GrQc,5242,14496,Dijkstra (D-ary Heap),0.7342
+GrQc,5242,14496,Dijkstra (Radix Heap),8.5316
+GrQc,5242,14496,Dial's Algorithm,6.56459999
+GrQc,5242,14496,A* Search,0.6578
+GrQc,5242,14496,Bidirectional Dijkstra,0.06429997
+GrQc,5242,14496,Contraction Hierarchies,0.0
+GrQc,5242,14496,Distance Oracle,28.31239998
+dblp,317080,1049866,Dijkstra (Binary Heap),2591.85009997
+dblp,317080,1049866,Dijkstra (D-ary Heap),5925.04159996
+dblp,317080,1049866,Dijkstra (Radix Heap),4006.15739997
+dblp,317080,1049866,Dial's Algorithm,3028.63120002
+dblp,317080,1049866,A* Search,472.93009999
+dblp,317080,1049866,Bidirectional Dijkstra,9.56789998
+dblp,317080,1049866,Contraction Hierarchies,0.0
+dblp,317080,1049866,Distance Oracle,2895.95979999
+CSphd,1881,1739,Dijkstra (Binary Heap),0.24639996
+CSphd,1881,1739,Dijkstra (D-ary Heap),0.244
+CSphd,1881,1739,Dijkstra (Radix Heap),1.37260003
+CSphd,1881,1739,Dial's Algorithm,1.27339998
+CSphd,1881,1739,A* Search,0.22250001
+CSphd,1881,1739,Bidirectional Dijkstra,0.05719997
+CSphd,1881,1739,Contraction Hierarchies,2.03530001
+CSphd,1881,1739,Distance Oracle,4.24169999
