@@ -68,7 +68,7 @@ def dijkstra_binary_heap(G, source):
     return dist, prev, visited_order
 
 
-def dijkstra_dary_heap(G, source, d=4):
+def dijkstra_dary_heap(G, source, cost=4):
     """
     Dijkstra SSSP using custom D-ary Heap.
 
@@ -95,7 +95,7 @@ def dijkstra_dary_heap(G, source, d=4):
     visited_order = []
     
     # Custom D-ary priority queue
-    heap = DaryHeap(d=d)
+    heap = DaryHeap(d=cost)
     heap.push(0.0, source)
     settled = set()
     
@@ -103,7 +103,7 @@ def dijkstra_dary_heap(G, source, d=4):
         item = heap.pop()
         if not item:
             break
-        d, u = item
+        cost, u = item
         
         # Skip if the node has already been settled
         if u in settled:

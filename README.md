@@ -1,7 +1,5 @@
 # Shortest Paths in Collaboration Networks
 
-> **CSAI 330 -- Design and Analysis of Algorithms (Spring 2026)**  
-> New Giza University | Dr. Muhammad Rushdi  
 > Final Mini-Project: Construction and Visualization of SSSP in Graphs
 
 ---
@@ -11,6 +9,7 @@
 Collaboration networks model co-authorship relationships in academic research. Nodes represent researchers and edges connect pairs of researchers who have co-authored at least one paper together. Edge weights indicate collaboration strength (number of joint publications). Finding shortest paths in these networks reveals hidden connections between researchers across different fields and institutions.
 
 ### Why Collaboration Networks?
+
 - **Rich real-world structure**: Co-authorship networks exhibit small-world properties, power-law degree distributions, and dense clustering
 - **Diverse sizes**: From small departmental networks (~36 nodes) to massive DBLP co-authorship graphs (~317K nodes)
 - **Practical applications**: Measuring academic influence, finding potential collaborators, tracking knowledge diffusion
@@ -31,10 +30,10 @@ All datasets are available at [Network Repository](https://networkrepository.com
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```text
-CSAI330_Final_Project/
+
 ├── algorithms/
 │   ├── queues.py                # Specialized priority queue implementations
 │   └── sssp_algorithms.py       # Core SSSP algorithm logic
@@ -57,38 +56,51 @@ CSAI330_Final_Project/
 
 ---
 
-## ⚙️ Implemented Algorithms
+## Implemented Algorithms
 
 We implement one algorithm from each of the 6 required categories:
 
 ### 1. Dijkstra Family -- Binary Heap Dijkstra
+
 Standard Dijkstra using a min-heap priority queue.  
+
 - **Complexity**: O((V + E) log V)  
 - **Best for**: Sparse graphs with non-negative weights  
-- Also implemented: D-ary Heap variant, Dial's Algorithm (bucket queue), Radix Heap
+- Also implemented: D-ary Heap variant,  Radix Heap
 
 ### 2. Heuristic-Guided -- A\* Search with ALT Landmarks
+
 Extends Dijkstra with an admissible heuristic h(n) using ALT (A\*, Landmarks, Triangle inequality) preprocessing. Selects k landmarks via farthest-point sampling and uses triangle inequality lower bounds.  
+
 - **Complexity**: O(E log V) with good heuristic  
 - **Best for**: Point-to-point queries
 
 ### 3. Bidirectional -- Bidirectional Dijkstra
+
 Simultaneously expands from source AND target, meeting in the middle. Drastically reduces explored nodes for point-to-point queries.  
+
 - **Complexity**: ~O((V/2 + E/2) log V) in practice  
 - **Best for**: Point-to-point shortest path with known target
 
 ### 4. Structured Graphs -- Grid Graph Dijkstra
+
 Dijkstra optimized for grid topology (rows x cols), exploiting the 4-connectivity structure.  
+
 - **Complexity**: O(V log V) where V = rows x cols  
 - **Best for**: Grid-based routing in structured layouts
+- Also implemented: Dial's Algorithm (bucket queue)
 
 ### 5. Preprocessing-Based -- Contraction Hierarchies (simplified)
+
 Assigns importance ranks to nodes (by degree), contracts low-rank nodes with shortcut insertion, builds an upward-only graph, and runs Dijkstra on it with a downward sweep for full SSSP.  
+
 - **Complexity**: O(V log V) query after preprocessing  
 - **Best for**: Repeated queries on fixed networks
 
 ### 6. Approximate / Accelerated -- Distance Oracle
+
 A Thorup-Zwick style oracle: builds landmark hierarchies offline using high-degree landmarks and answers queries with approximate distances.  
+
 - **Complexity**: O(k) query, O(k * n^(1+1/k)) preprocessing  
 - **Best for**: Massive graphs where exact answers aren't critical
 
@@ -116,6 +128,7 @@ Each image shows the SSSP tree growing from 0% -> 25% -> 50% -> 75% -> 100%.
 Animated GIFs for each algorithm are also available in `outputs/visualizations/`.
 
 **Color legend:**
+
 - Yellow = Source node  
 - Cyan = Visited node  
 - Dark = Unvisited node  
@@ -129,6 +142,7 @@ Animated GIFs for each algorithm are also available in `outputs/visualizations/`
 Growth curves (execution time vs. V and E) and per-dataset comparisons are in `outputs/benchmarks/`.
 
 **Key findings:**
+
 - **Bidirectional Dijkstra** is fastest for point-to-point (~10x over standard Dijkstra)
 - **A\*** matches Dijkstra quality with less exploration when heuristics are available
 - **Dial's Algorithm** is slowest in our Python implementation due to bucket overhead at large edge weights
@@ -147,36 +161,12 @@ python main.py
 ```
 
 **Outputs generated in** `outputs/`:
+
 ```
 outputs/
   visualizations/       # SSSP construction frames per algorithm (PNG + GIF)
   benchmarks/           # Growth curves + comparison bar charts
   results_summary.csv   # All timing results
-```
-
----
-
-## Project Structure
-
-```
-all_project_files/
-  algorithms/
-    __init__.py
-    sssp_algorithms.py       # All 6 SSSP algorithm implementations
-    queues.py                # Custom priority queues (D-ary, Circular, Radix)
-  data/
-    __init__.py
-    data_loader.py           # MTX dataset loader + auto-downloader
-  visualization/
-    __init__.py
-    visualizer.py            # Matplotlib-based SSSP visualizer (PNG + GIF)
-  benchmarks/
-    __init__.py
-    benchmark.py             # Timing + growth curve analysis
-  outputs/                   # Generated figures and CSV
-  main.py                    # Master runner
-  requirements.txt
-  README.md
 ```
 
 ---
@@ -188,8 +178,4 @@ all_project_files/
 3. Goldberg, A. V., & Harrelson, C. (2005). Computing the shortest path: A* search meets graph theory. *SODA 2005*.
 4. Geisberger, R., et al. (2008). Contraction hierarchies: Faster and simpler hierarchical routing in road networks. *WEA 2008*.
 5. Thorup, M., & Zwick, U. (2005). Approximate distance oracles. *Journal of the ACM*, 52(1), 1-24.
-6. Network Repository: https://networkrepository.com/
-
----
-
-*CSAI 330 -- Spring 2026 | New Giza University*
+6. Network Repository: <https://networkrepository.com/>

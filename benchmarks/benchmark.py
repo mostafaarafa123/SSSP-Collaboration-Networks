@@ -72,7 +72,7 @@ def run_algorithm(algo_name: str, G: nx.Graph, source: Any, target: Any = None, 
         dist, prev, visited = dijkstra_binary_heap(G, source)
 
     elif algo_name == "Dijkstra (D-ary Heap)":
-        dist, prev, visited = dijkstra_dary_heap(G, source, d=4)
+        dist, prev, visited = dijkstra_dary_heap(G, source, cost=4)
 
     elif algo_name == "Dijkstra (Radix Heap)":
         dist, prev, visited = dijkstra_radix_heap(G, source)
@@ -160,7 +160,7 @@ def benchmark_on_named_datasets(verbose: bool = True, skip_heavy: bool = True) -
                 node: max(abs(landmark_dists[lm].get(target, 0.0) - landmark_dists[lm].get(node, 0.0)) for lm in landmarks)
                 for node in G
             }
-        except:
+        except Exception:
             pass
                 
         try:
@@ -169,12 +169,12 @@ def benchmark_on_named_datasets(verbose: bool = True, skip_heavy: bool = True) -
                 cached_precomputations['ch'] = None
             else:
                 cached_precomputations['ch'] = preprocess_ch(G)
-        except:
+        except Exception:
             pass
                 
         try:
             cached_precomputations['oracle'] = DistanceOracle(G, k=min(5, G.number_of_nodes()))
-        except:
+        except Exception:
             pass
 
         algo_times = {}

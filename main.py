@@ -99,18 +99,18 @@ def generate_visualizations():
                 node: max(abs(landmark_dists[lm].get(target, 0.0) - landmark_dists[lm].get(node, 0.0)) for lm in landmarks)
                 for node in G
             }
-        except:
+        except Exception:
             pass
             
         try:
             if stats['nodes'] < 2000:
                 cached_precomputations['ch'] = preprocess_ch(G)
-        except:
+        except Exception:
             pass
             
         try:
             cached_precomputations['oracle'] = DistanceOracle(G, k=min(5, stats['nodes']))
-        except:
+        except Exception:
             pass
 
         for algo_label, algo_key in ALGO_CONFIGS:

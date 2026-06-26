@@ -469,7 +469,7 @@ def plot_benchmark_results(results: Dict[str, Dict[str, List[float]]], output_pa
     ax2.set_yscale('log')
     ax2.legend(facecolor=COLORS['background'], edgecolor='#1E293B', labelcolor=COLORS['text'], fontsize=10)
 
-    supt = 'SSSP Algorithm Computational Growth Curves\nCSAI 330 | Spring 2026'
+    supt = 'SSSP Algorithm Computational Growth Curves'
     fig.suptitle(supt, color=COLORS['text'], fontsize=16, fontweight='bold', y=1.02)
 
     plt.tight_layout()
